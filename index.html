@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YEOJIN'S TREE</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:title" content="YEOJIN'S TREE" />
+  <meta name="description" content="BOO 여러분의 편지로 트리를 채워주세요. Fill the tree with your letters, BOO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <p class="eyebrow">Merry Christmas 🎄</p>
+      <h1 id="title">Yeojin's Christmas Tree</h1>
+      <p class="sub" data-i18n="sub">BOO 여러분의 편지로
+트리를 채워주세요</p>
+    </header>
+
+    <section class="stage" id="stage" aria-label="크리스마스 트리">
+      <img src="tree-bg.jpg" alt="핑크 리본이 달린 크리스마스 트리" class="tree-img" />
+      <div class="ornaments" id="ornaments"></div>
+    </section>
+
+    <div class="pager" id="pager">
+      <button type="button" id="prevTree" aria-label="이전 트리">‹</button>
+      <span id="pageLabel">1 / 1</span>
+      <button type="button" id="nextTree" aria-label="다음 트리">›</button>
+    </div>
+
+
+    <div class="actions">
+      <button class="btn primary" id="openWrite">✉️ 편지 쓰러 가기</button>
+      <button class="btn ghost" id="reviewBtn" data-i18n="review" hidden>🎁 여진이의 메시지 다시 보기</button>
+    </div>
+
+    <section class="music-sec" aria-label="음원">
+      <div id="musicCards" class="cards"></div>
+    </section>
+  </main>
+
+  <!-- 편지 작성 -->
+  <div class="modal" id="writeModal" hidden>
+    <form class="sheet" id="letterForm">
+      <button type="button" class="close" data-close aria-label="닫기">×</button>
+      <h2 data-i18n="writeTitle">TO.여진</h2>
+
+      <label><span data-i18n="nick">닉네임</span>
+        <input id="nickname" required maxlength="20" data-i18n-ph="nickPh" placeholder="여진이가 불러줄 이름" autocomplete="off" />
+      </label>
+
+      <fieldset>
+        <legend data-i18n="paperPick">편지지 선택</legend>
+        <div class="papers" id="papers"></div>
+      </fieldset>
+
+      <label><span data-i18n="content">편지 내용</span>
+        <div class="paper snow" id="paperPreview">
+          <textarea id="content" required maxlength="1000" rows="7" data-i18n-ph="contentPh" placeholder="마음을 자유롭게 적어주세요"></textarea>
+        </div>
+        <span class="hint"><span id="len">0</span> / 1000</span>
+      </label>
+
+      <p class="error" id="formError" role="alert" hidden></p>
+      <button class="btn primary wide" id="submitBtn" type="submit" data-i18n="submit">트리에 편지 달기 🎄</button>
+    </form>
+  </div>
+
+  <!-- 전달 완료 -->
+  <div class="modal" id="doneModal" hidden>
+    <div class="sheet done">
+      <button type="button" class="close" data-close aria-label="닫기">×</button>
+      <div class="big">💌</div>
+      <h2 id="doneTitle"></h2>
+      <p class="done-sub" data-i18n="doneSub"></p>
+      <div class="bubble" id="bubble">
+        <span class="who" data-i18n="who">여진이의 한마디</span>
+        <p id="randomMsg"></p>
+        <canvas id="scratch" aria-hidden="true"></canvas>
+      </div>
+      <button type="button" class="skip" id="revealBtn" data-i18n="skip">긁지 않고 바로 열기</button>
+      <div id="doneMusic" class="music"></div>
+      <button class="btn primary wide" data-close data-i18n="viewTree">트리 보러 가기</button>
+    </div>
+  </div>
+
+  <!-- 인트로: 선물상자가 열리며 트리가 나와요 (약 3초, 자동) -->
+  <section class="intro" id="intro" aria-label="인트로" aria-hidden="true">
+    <div class="gift-stage">
+      <div class="glow"></div>
+      <svg class="ibox" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <g class="body">
+          <rect x="30" y="98" width="140" height="88" rx="9" fill="#f2607f" stroke="#c9405f" stroke-width="3"/>
+          <rect x="92" y="98" width="16" height="88" fill="#fff" opacity=".95"/>
+          <circle cx="55" cy="122" r="3.5" fill="#fff" opacity=".7"/><circle cx="145" cy="150" r="3.5" fill="#fff" opacity=".7"/>
+          <circle cx="62" cy="162" r="3" fill="#fff" opacity=".6"/><circle cx="138" cy="118" r="3" fill="#fff" opacity=".6"/>
+        </g>
+        <g class="lid">
+          <rect x="22" y="70" width="156" height="34" rx="9" fill="#f77b96" stroke="#c9405f" stroke-width="3"/>
+          <rect x="92" y="70" width="16" height="34" fill="#fff" opacity=".95"/>
+          <path d="M100 70 C82 38 52 48 72 69 Z M100 70 C118 38 148 48 128 69 Z" fill="#fff" stroke="#e3a3b3" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="100" cy="70" r="8" fill="#fff" stroke="#e3a3b3" stroke-width="3"/>
+        </g>
+      </svg>
+      <span class="sp s1"></span><span class="sp s2"></span><span class="sp s3"></span><span class="sp s4"></span><span class="sp s5"></span><span class="sp s6"></span>
+    </div>
+  </section>
+
+  <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+    <button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button>
+  </div>
+
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="배경음악 끄기" hidden>🔊</button>
+  <audio id="bgm" loop preload="none"></audio>
+
+  <div class="snow-layer" aria-hidden="true"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

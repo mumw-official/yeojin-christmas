@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>YEOJIN'S 관리자</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page admin">
+    <h1>💌 편지 관리자</h1>
+
+    <form class="login" id="loginForm" hidden>
+      <label>이메일 <input id="email" type="email" required autocomplete="username" /></label>
+      <label>비밀번호 <input id="pw" type="password" required autocomplete="current-password" /></label>
+      <p class="error" id="loginErr" hidden></p>
+      <button class="btn primary wide" type="submit">로그인</button>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="stats">
+        <div class="chip">총 편지 <b id="total">0</b>통</div>
+        <div class="chip">신고됨 <b id="reportedCnt">0</b>통</div>
+        <div class="chip" id="demoChip" hidden>데모 모드</div>
+      </div>
+      <div class="toolbar">
+        <button class="btn ghost" id="filterAll">전체</button>
+        <button class="btn ghost" id="filterRep">신고된 편지만</button>
+        <button class="btn ghost" id="refresh">새로고침</button>
+        <button class="btn ghost" id="logout">로그아웃</button>
+        <a class="btn ghost" href="index.html">트리 보기</a>
+      </div>
+      <div class="toolbar selbar">
+        <label class="chk"><input type="checkbox" id="selAll" /> 전체 선택</label>
+        <span id="selCount">0개 선택</span>
+        <button class="btn danger" id="delSel" disabled>선택 삭제</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

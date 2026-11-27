@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ⚠️ 아래 이메일을 관리자 계정 이메일로 바꿔주세요.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'admin@example.com';
+    }
+
+    // 편지: 익명 로그인한 기기당 1통만 작성 (문서 ID = 본인 uid)
+    // 열람 목록/수정/삭제는 관리자만, 본인 편지 존재 여부 확인(get)만 본인 가능
+    match /letters/{id} {
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == id);
+      allow list, update, delete: if isAdmin();
+      allow create: if request.auth != null
+        && request.auth.uid == id
+        && request.resource.data.keys().hasOnly(['nickname', 'content', 'paper', 'reported', 'createdAt'])
+        && request.resource.data.paper in ['snow', 'gift', 'ribbon', 'sock']
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() > 0
+        && request.resource.data.nickname.size() <= 20
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.content.size() <= 1000
+        && request.resource.data.reported == false
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // 트리 장식: 누구나 읽기 가능(닉네임·내용 없음), 작성은 본인 uid 문서 1개 + seq가 카운터와 일치해야 함
+    match /ornaments/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == id
+        && request.resource.data.keys().hasOnly(['paper', 'seq', 'createdAt'])
+        && request.resource.data.paper in ['snow', 'gift', 'ribbon', 'sock']
+        && request.resource.data.seq == getAfter(/databases/$(database)/documents/stats/counter).data.count
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // 편지 개수: 누구나 읽기 가능, 팬은 +1 만 가능, 관리자는 자유롭게
+    match /stats/counter {
+      allow read: if true;
+      allow update: if isAdmin()
+        || (request.resource.data.keys().hasOnly(['count'])
+            && request.resource.data.count == resource.data.count + 1
+            && request.auth != null
+            && !exists(/databases/$(database)/documents/letters/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/letters/$(request.auth.uid)));
+      allow create: if isAdmin();
+    }
+  }
+}
