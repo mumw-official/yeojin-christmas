@@ -5,7 +5,7 @@ service cloud.firestore {
     // ⚠️ 아래 이메일을 관리자 계정 이메일로 바꿔주세요.
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'admin@example.com';
+        && request.auth.token.email == 'mumw.yeojin@gmail.com';
     }
 
     // 편지: 익명 로그인한 기기당 1통만 작성 (문서 ID = 본인 uid)
