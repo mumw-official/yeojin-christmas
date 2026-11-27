@@ -3,14 +3,6 @@ import { addLetter, getCount, getPage, hasSent, isDemo, TEST } from "./store.js"
 
 const $ = (s) => document.querySelector(s);
 
-/* ---------- 테스트 모드 표시 ---------- */
-if (TEST) {
-  const t = document.createElement("div");
-  t.textContent = "🧪 테스트 모드 (편지 제한 없음)";
-  t.style.cssText = "position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:20;background:#fff;color:#c23b5e;border:2px solid #f6a6c1;border-radius:999px;padding:4px 12px;font-size:.78rem;";
-  document.body.appendChild(t);
-}
-
 /* ---------- 언어 (한국어 / 영어) ---------- */
 const LANG_KEY = "yeojin-lang";
 let lang = "ko";
